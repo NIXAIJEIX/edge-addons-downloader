@@ -1,0 +1,17 @@
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Downloaded extension packages and default output
+*.crx
+edge-addons/
+downloads/
+
+# Packaged local deliverable
+edge-addons-downloader.zip
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
