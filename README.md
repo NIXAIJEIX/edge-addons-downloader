@@ -78,12 +78,20 @@ cat addons.txt | python edge_addon_downloader.py --batch -
 
 ## 方法二：商店页面下载按钮
 
-1. 在 Edge 中安装一个可信的用户脚本管理器。
-2. 新建用户脚本，把 `edge-addon-download.user.js` 的完整内容粘贴进去并保存。
-3. 打开任意 Edge Add-ons 扩展详情页。
-4. 点击页面右下角的“下载 CRX”。
+1. 在 Edge 中安装一个可信的用户脚本管理器，例如 Tampermonkey。
+2. [点击这里安装用户脚本](https://raw.githubusercontent.com/NIXAIJEIX/edge-addons-downloader/main/edge-addon-download.user.js)，或新建用户脚本并粘贴 `edge-addon-download.user.js` 的完整内容。
+3. 打开任意 Edge Add-ons 扩展详情页并刷新一次。
+4. 点击页面右下角的“↓ 下载 CRX”。也可点击 Tampermonkey 图标，选择“下载当前扩展的 CRX”。
 
 这个按钮只是生成并打开微软官方 CRX 地址，不访问第三方下载站。浏览器有时会把下载文件保存成没有扩展名的文件；遇到这种情况，手动补上 `.crx` 即可。
+
+### 按钮没有出现
+
+1. 打开 `edge://extensions/`，开启左侧的“开发人员模式”，然后重启或刷新 Edge。新版 Chromium 在未允许用户脚本运行时，Tampermonkey 可能显示“此脚本尚未执行”。
+2. 在 `edge://extensions/` 打开 Tampermonkey 的“详细信息”，确认其“网站访问权限”允许 `microsoftedge.microsoft.com`，或设为“在所有网站上”。
+3. 在 Tampermonkey 控制面板确认本脚本已启用且版本至少为 `1.1.0`。
+4. 回到扩展详情页，按 `Ctrl+Shift+R` 强制刷新。脚本 `1.1.0` 已支持 Edge 商店的单页应用跳转。
+5. 点击 Tampermonkey 图标；如果菜单中出现“下载当前扩展的 CRX”，可直接用该菜单下载，即使浮动按钮被页面样式遮挡。
 
 ## 注意事项
 
