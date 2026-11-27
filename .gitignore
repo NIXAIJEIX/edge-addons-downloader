@@ -7,8 +7,12 @@ __pycache__/
 edge-addons/
 downloads/
 
-# Packaged local deliverable
+# Packaged local deliverables
 edge-addons-downloader.zip
+edge-crx-downloader-extension.zip
+
+# Arena attachments
+uploads/
 
 # Editor and OS files
 .vscode/

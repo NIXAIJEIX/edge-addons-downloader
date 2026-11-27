@@ -1,13 +1,33 @@
 # Edge Add-ons 插件文件获取工具
 
-这个小工具从 **Microsoft Edge Add-ons 官方更新服务器**获取公开上架扩展的最新版 `.crx`。项目包含两种用法：
+这个工具从 **Microsoft Edge Add-ons 官方更新服务器**获取公开上架扩展的最新版 `.crx`。项目包含三种用法：
 
+- `edge-extension/`：真正的 Edge 扩展，可识别当前商店页面、手动输入 ID，并列出已安装扩展（推荐桌面用户）。
 - `edge_addon_downloader.py`：无第三方依赖的 Python 命令行工具，支持 URL、扩展 ID、批量下载及安全解压。
-- `edge-addon-download.user.js`：在扩展商店详情页右下角增加“下载 CRX”按钮的用户脚本。
+- `edge-addon-download.user.js`：仅供允许向 Edge Add-ons 页面注入脚本的其他 Chromium 浏览器使用；Microsoft Edge 会保护自己的扩展商店页面。
 
 > 工具只访问微软官方地址 `https://edge.microsoft.com/extensionwebstorebase/v1/crx`，不会绕过账号、付费、地区、下架或组织策略限制。
 
-## 方法一：Python 命令行（推荐）
+## 方法一：Edge 浏览器扩展（推荐）
+
+**[下载最新扩展包 `edge-crx-downloader-extension.zip`](https://github.com/NIXAIJEIX/edge-addons-downloader/releases/latest/download/edge-crx-downloader-extension.zip)**
+
+1. 下载扩展包并解压。
+2. 在 Edge 打开 `edge://extensions/`。
+3. 开启“开发人员模式”。
+4. 点击“加载解压缩的扩展”，选择项目里的 `edge-extension` 文件夹。
+5. 将“Edge CRX 下载器”固定到工具栏并点击图标。
+
+扩展弹窗支持：
+
+- 识别当前打开的 Edge Add-ons 详情页；
+- 手动粘贴 32 位扩展 ID 或商店链接；
+- 列出本机已安装扩展，并识别 Edge 商店、Chrome 商店和本地加载来源；
+- 直接创建 `.crx` 下载任务，不需要向受保护的商店页面注入代码。
+
+权限用途：`downloads` 用于创建下载，`tabs` 只用于读取当前标签页 URL，`management` 用于读取已安装扩展的名称、ID 和更新来源。代码不会启用、停用或卸载其他扩展，也不会上传数据。
+
+## 方法二：Python 命令行
 
 ### 环境
 
@@ -76,22 +96,11 @@ cat addons.txt | python edge_addon_downloader.py --batch -
 
 脚本会验证 CRX 文件头、ZIP 结构和 `manifest.json`。解压时会拒绝目录穿越路径和符号链接。
 
-## 方法二：商店页面下载按钮
+## 方法三：用户脚本（兼容用途）
 
-1. 在 Edge 中安装一个可信的用户脚本管理器，例如 Tampermonkey。
-2. [点击这里安装用户脚本](https://raw.githubusercontent.com/NIXAIJEIX/edge-addons-downloader/main/edge-addon-download.user.js)，或新建用户脚本并粘贴 `edge-addon-download.user.js` 的完整内容。
-3. 打开任意 Edge Add-ons 扩展详情页并刷新一次。
-4. 点击页面右下角的“↓ 下载 CRX”。也可点击 Tampermonkey 图标，选择“下载当前扩展的 CRX”。
+`edge-addon-download.user.js` 可以在允许向 Microsoft Edge Add-ons 网站注入脚本的浏览器中添加页面按钮，例如部分 Chrome、Chromium 或 Brave 配置。
 
-这个按钮只是生成并打开微软官方 CRX 地址，不访问第三方下载站。浏览器有时会把下载文件保存成没有扩展名的文件；遇到这种情况，手动补上 `.crx` 即可。
-
-### 按钮没有出现
-
-1. 打开 `edge://extensions/`，开启左侧的“开发人员模式”，然后重启或刷新 Edge。新版 Chromium 在未允许用户脚本运行时，Tampermonkey 可能显示“此脚本尚未执行”。
-2. 在 `edge://extensions/` 打开 Tampermonkey 的“详细信息”，确认其“网站访问权限”允许 `microsoftedge.microsoft.com`，或设为“在所有网站上”。
-3. 在 Tampermonkey 控制面板确认本脚本已启用且版本至少为 `1.1.0`。
-4. 回到扩展详情页，按 `Ctrl+Shift+R` 强制刷新。脚本 `1.1.0` 已支持 Edge 商店的单页应用跳转。
-5. 点击 Tampermonkey 图标；如果菜单中出现“下载当前扩展的 CRX”，可直接用该菜单下载，即使浮动按钮被页面样式遮挡。
+**它不能在 Microsoft Edge 自己的扩展商店页面运行。** Edge 会把官方扩展商店视为受保护页面，Tampermonkey 会显示“篡改猴没有访问此页面的权限”。这不是 `@match` 或网站权限配置问题，无法通过刷新页面解决；请在 Edge 中使用上面的浏览器扩展或 Python 工具。
 
 ## 注意事项
 
@@ -104,7 +113,8 @@ cat addons.txt | python edge_addon_downloader.py --batch -
 ## 运行测试
 
 ```bash
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -p 'test_*.py' -v
+node tests/test_extension_popup.js
 ```
 
-测试使用本地构造的 CRX 数据，不会访问网络。
+测试使用本地构造的数据和模拟的浏览器 API，不会访问网络。

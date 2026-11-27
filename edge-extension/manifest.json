@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Edge CRX 下载器",
+  "version": "1.0.0",
+  "description": "从微软官方 Edge Add-ons 服务器下载当前页面或已安装扩展的 CRX 文件。",
+  "permissions": [
+    "downloads",
+    "management",
+    "tabs"
+  ],
+  "action": {
+    "default_title": "Edge CRX 下载器",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edge CRX 下载器</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-icon" aria-hidden="true">↓</div>
+    <div>
+      <h1>Edge CRX 下载器</h1>
+      <p>文件来自微软官方服务器</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel current-panel" aria-labelledby="current-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">当前标签页</p>
+          <h2 id="current-title">正在检测…</h2>
+        </div>
+        <span id="current-state" class="status-pill neutral">检测中</span>
+      </div>
+      <p id="current-description" class="description">
+        正在读取当前页面的扩展 ID。
+      </p>
+      <button id="download-current" class="primary-button" type="button" disabled>
+        下载当前页面的 CRX
+      </button>
+    </section>
+
+    <section class="panel" aria-labelledby="manual-title">
+      <div class="section-heading compact">
+        <div>
+          <p class="eyebrow">手动获取</p>
+          <h2 id="manual-title">输入扩展 ID 或商店链接</h2>
+        </div>
+      </div>
+      <form id="manual-form" class="manual-form">
+        <label class="sr-only" for="manual-source">扩展 ID 或商店链接</label>
+        <input
+          id="manual-source"
+          name="source"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="32 位扩展 ID 或详情页 URL"
+        >
+        <button class="secondary-button" type="submit">下载</button>
+      </form>
+      <p id="manual-error" class="field-error" role="alert" hidden></p>
+    </section>
+
+    <section class="installed-section" aria-labelledby="installed-title">
+      <div class="installed-header">
+        <div>
+          <p class="eyebrow">本机扩展</p>
+          <h2 id="installed-title">已安装的扩展</h2>
+        </div>
+        <span id="installed-count" class="count-badge">…</span>
+      </div>
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <span class="sr-only">筛选已安装扩展</span>
+        <input id="search-input" type="search" placeholder="按名称或 ID 筛选" autocomplete="off">
+      </label>
+      <div id="extension-list" class="extension-list" aria-live="polite">
+        <div class="empty-state">正在读取已安装扩展…</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

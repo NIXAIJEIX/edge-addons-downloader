@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         Edge Add-ons 官方 CRX 下载按钮
+// @name         Edge Add-ons CRX 下载按钮（兼容脚本）
 // @namespace    https://microsoftedge.microsoft.com/addons/
-// @version      1.1.0
-// @description  在 Microsoft Edge 扩展详情页添加“下载 CRX”按钮
+// @version      1.2.0
+// @description  在允许注入的 Chromium 浏览器中为 Edge Add-ons 详情页添加 CRX 下载按钮；不支持 Edge 自身
 // @author       Arena.ai
 // @license      MIT
 // @match        https://microsoftedge.microsoft.com/*
